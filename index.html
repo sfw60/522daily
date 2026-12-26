@@ -2,797 +2,556 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<meta name="theme-color" content="#ffffff">
-<meta name="description" content="五二二日报（522 Daily）——中国独立自由媒体。">
-
-<title>五二二日报 | 522 Daily</title>
-
-<style>
-:root {
-  --red: #982c32;
-  --dark: #142333;
-  --text: #20252b;
-  --muted: #747b83;
-  --line: #e5e7e9;
-  --bg: #f5f6f7;
-  --white: #fff;
-  --serif: Georgia, "Songti SC", "Noto Serif SC", serif;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI",
-          "PingFang SC", "Microsoft YaHei", sans-serif;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--sans);
-  line-height: 1.7;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-button {
-  font: inherit;
-}
-
-.container {
-  width: min(1240px, calc(100% - 40px));
-  margin: auto;
-}
-
-/* 顶部信息栏 */
-
-.topbar {
-  background: var(--dark);
-  color: #dce3eb;
-  font-size: 12px;
-}
-
-.topbar-inner {
-  min-height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-}
-
-.topbar-right {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.alpha {
-  color: #f2c5c5;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
-/* 品牌报头 */
-
-.masthead {
-  background: white;
-}
-
-.masthead-inner {
-  text-align: center;
-  padding: 30px 0 24px;
-}
-
-.masthead h1 {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: clamp(38px, 6vw, 64px);
-  font-weight: 900;
-  letter-spacing: 5px;
-  line-height: 1.3;
-}
-
-.brand-en {
-  color: var(--red);
-  font-family: Georgia, serif;
-  font-size: 12px;
-  letter-spacing: 5px;
-  font-weight: bold;
-  margin-bottom: 7px;
-}
-
-.brand-sub {
-  margin: 8px 0 0;
-  font-size: 13px;
-  letter-spacing: 3px;
-  color: #626a72;
-}
-
-.masthead-line {
-  height: 4px;
-  background: var(--dark);
-  border-bottom: 1px solid var(--dark);
-}
-
-/* 主导航 */
-
-.navbar {
-  background: white;
-  border-bottom: 1px solid var(--line);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-
-.nav-inner {
-  min-height: 53px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 37px;
-}
-
-.nav-inner a {
-  font-size: 14px;
-  font-weight: 650;
-  white-space: nowrap;
-  transition: color .2s;
-}
-
-.nav-inner a:hover,
-.nav-inner a.active {
-  color: var(--red);
-}
-
-.nav-inner a.active {
-  border-bottom: 3px solid var(--red);
-  height: 53px;
-  display: flex;
-  align-items: center;
-}
-
-/* 页面主体 */
-
-main {
-  padding: 28px 0 65px;
-}
-
-/* 新闻提示栏 */
-
-.notice {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: white;
-  padding: 11px 16px;
-  border: 1px solid var(--line);
-  font-size: 12px;
-  color: var(--muted);
-  margin-bottom: 27px;
-}
-
-.notice-label {
-  background: var(--red);
-  color: white;
-  padding: 2px 8px;
-  font-weight: bold;
-  font-size: 11px;
-  white-space: nowrap;
-}
-
-/* 通用栏目标题 */
-
-.section-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 2px solid var(--dark);
-  margin-bottom: 18px;
-  padding-bottom: 9px;
-}
-
-.section-heading h2 {
-  font-family: var(--serif);
-  font-size: 21px;
-  margin: 0;
-}
-
-.section-heading span {
-  font-size: 11px;
-  color: var(--muted);
-  letter-spacing: 1px;
-}
-
-.section-heading a {
-  color: var(--red);
-  font-size: 12px;
-}
-
-/* 头条区域 */
-
-.lead-grid {
-  display: grid;
-  grid-template-columns: 1.65fr 1fr;
-  gap: 27px;
-}
-
-.lead-main {
-  background: white;
-  border: 1px solid var(--line);
-  overflow: hidden;
-}
-
-.lead-image {
-  position: relative;
-  height: 350px;
-  background:
-    linear-gradient(0deg, rgba(0,0,0,.48), transparent 70%),
-    url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&q=85")
-    center/cover;
-}
-
-.image-caption {
-  position: absolute;
-  bottom: 12px;
-  right: 14px;
-  color: white;
-  font-size: 10px;
-  opacity: .85;
-}
-
-.lead-content {
-  padding: 24px 27px 26px;
-}
-
-.category {
-  color: var(--red);
-  font-size: 12px;
-  font-weight: 750;
-  letter-spacing: 1px;
-}
-
-.lead-content h2 {
-  font-family: var(--serif);
-  font-size: clamp(25px, 3vw, 36px);
-  line-height: 1.4;
-  margin: 9px 0 12px;
-}
-
-.lead-content p {
-  font-size: 14px;
-  color: #656d75;
-  margin: 0;
-}
-
-.read-more {
-  display: inline-block;
-  margin-top: 17px;
-  font-size: 13px;
-  color: var(--red);
-  font-weight: 650;
-}
-
-/* 右侧新闻 */
-
-.side-news {
-  background: white;
-  border: 1px solid var(--line);
-  padding: 20px;
-}
-
-.side-news h2 {
-  font-family: var(--serif);
-  font-size: 21px;
-  margin: 0 0 15px;
-  border-bottom: 2px solid var(--dark);
-  padding-bottom: 11px;
-}
-
-.side-item {
-  padding: 15px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.side-item:last-child {
-  border-bottom: none;
-}
-
-.side-item .category {
-  font-size: 10px;
-}
-
-.side-item h3 {
-  font-family: var(--serif);
-  font-size: 17px;
-  line-height: 1.5;
-  margin: 5px 0;
-}
-
-.side-item p {
-  color: var(--muted);
-  font-size: 12px;
-  margin: 0;
-}
-
-/* 新闻栏目 */
-
-.news-section {
-  margin-top: 43px;
-}
-
-/* 新闻卡片 */
-
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 19px;
-}
-
-.news-card {
-  background: white;
-  border: 1px solid var(--line);
-  overflow: hidden;
-  transition: transform .2s, box-shadow .2s;
-}
-
-.news-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(0,0,0,.07);
-}
-
-.card-image {
-  height: 175px;
-  background-position: center;
-  background-size: cover;
-}
-
-.card-content {
-  padding: 17px;
-}
-
-.card-content h3 {
-  font-family: var(--serif);
-  font-size: 18px;
-  line-height: 1.5;
-  margin: 7px 0;
-}
-
-.card-content p {
-  font-size: 13px;
-  color: var(--muted);
-  margin: 0;
-}
-
-/* 观点和专题 */
-
-.feature-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-
-.feature {
-  background: white;
-  border: 1px solid var(--line);
-  padding: 25px;
-  min-height: 145px;
-}
-
-.feature h3 {
-  font-family: var(--serif);
-  font-size: 22px;
-  margin: 8px 0;
-}
-
-.feature p {
-  color: var(--muted);
-  font-size: 13px;
-  margin: 0;
-}
-
-/* 关于我们 */
-
-.about {
-  margin-top: 55px;
-  padding: 28px;
-  background: var(--dark);
-  color: white;
-}
-
-.about h2 {
-  font-family: var(--serif);
-  font-size: 25px;
-  margin: 0 0 10px;
-}
-
-.about p {
-  color: #c1ccd5;
-  font-size: 14px;
-  margin: 5px 0;
-}
-
-/* 页脚 */
-
-footer {
-  background: #101b28;
-  color: #aeb9c4;
-  padding: 30px 0;
-  font-size: 12px;
-}
-
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-.footer-brand {
-  font-family: var(--serif);
-  font-size: 20px;
-  color: white;
-  font-weight: bold;
-}
-
-.footer-copy {
-  margin: 0;
-}
-
-/* 手机端 */
-
-@media (max-width: 760px) {
-  .container {
-    width: calc(100% - 28px);
-  }
-
-  .topbar-inner {
-    font-size: 10px;
-  }
-
-  .masthead-inner {
-    padding: 25px 0 20px;
-  }
-
-  .masthead h1 {
-    letter-spacing: 3px;
-  }
-
-  .brand-sub {
-    font-size: 11px;
-    letter-spacing: 1px;
-  }
-
-  .nav-inner {
-    justify-content: flex-start;
-    gap: 24px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .nav-inner::-webkit-scrollbar {
-    display: none;
-  }
-
-  .nav-inner a {
-    font-size: 12px;
-  }
-
-  main {
-    padding-top: 19px;
-  }
-
-  .lead-grid {
-    grid-template-columns: 1fr;
-    gap: 17px;
-  }
-
-  .lead-image {
-    height: 230px;
-  }
-
-  .lead-content {
-    padding: 19px;
-  }
-
-  .card-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-
-  .card-image {
-    height: 125px;
-  }
-
-  .card-content {
-    padding: 12px;
-  }
-
-  .card-content h3 {
-    font-size: 15px;
-  }
-
-  .card-content p {
-    font-size: 11px;
-  }
-
-  .feature-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .about {
-    padding: 22px;
-  }
-
-  .footer-inner {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-}
-
-@media (max-width: 390px) {
-  .card-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .card-image {
-    height: 190px;
-  }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="五二二日报（522 Daily）——中国独立自由媒体">
+    <title>五二二日报--中国独立自由媒体</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, "Microsoft YaHei", sans-serif;
+            background: #f5f5f3;
+            color: #222;
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .topbar {
+            background: #10243a;
+            color: #fff;
+            padding: 8px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+        }
+
+        .alpha {
+            color: #ffcf72;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .masthead {
+            background: #fff;
+            padding: 25px 5% 20px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .brand {
+            font-family: Georgia, "Songti SC", serif;
+            font-size: 42px;
+            font-weight: bold;
+            letter-spacing: 5px;
+            color: #172b42;
+        }
+
+        .brand-en {
+            font-family: Georgia, serif;
+            font-size: 14px;
+            letter-spacing: 5px;
+            color: #a52b2b;
+            margin-top: 3px;
+        }
+
+        .slogan {
+            font-size: 13px;
+            color: #666;
+            margin-top: 8px;
+            letter-spacing: 2px;
+        }
+
+        .navbar {
+            background: #fff;
+            border-bottom: 2px solid #a52b2b;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: center;
+        }
+
+        .navbar a {
+            display: inline-block;
+            padding: 13px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .navbar a:hover {
+            color: #a52b2b;
+            background: #f7f3f0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 25px auto;
+            padding: 0 20px;
+        }
+
+        .notice {
+            background: #fff;
+            border-left: 4px solid #a52b2b;
+            padding: 12px 18px;
+            margin-bottom: 25px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .lead-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+            margin-bottom: 45px;
+        }
+
+        .lead-main {
+            background: #fff;
+            overflow: hidden;
+        }
+
+        .lead-main img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .lead-content {
+            padding: 22px;
+        }
+
+        .category {
+            color: #a52b2b;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .lead-content h1 {
+            font-family: Georgia, "Microsoft YaHei", serif;
+            font-size: 28px;
+            line-height: 1.4;
+            margin: 10px 0;
+        }
+
+        .lead-content p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .side-news {
+            background: #fff;
+            padding: 20px;
+        }
+
+        .side-title {
+            font-size: 19px;
+            border-bottom: 2px solid #172b42;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+
+        .side-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .side-item:last-child {
+            border-bottom: none;
+        }
+
+        .side-item h3 {
+            font-size: 15px;
+            line-height: 1.5;
+            margin-top: 5px;
+        }
+
+        .side-item p {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .news-section {
+            margin-bottom: 45px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #172b42;
+            margin-bottom: 20px;
+            padding-bottom: 9px;
+        }
+
+        .section-heading h2 {
+            font-family: Georgia, "Microsoft YaHei", serif;
+            font-size: 24px;
+            color: #172b42;
+        }
+
+        .section-heading span {
+            font-size: 12px;
+            color: #999;
+            letter-spacing: 1px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .news-card {
+            background: #fff;
+            overflow: hidden;
+            transition: transform .2s;
+        }
+
+        .news-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .news-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-content {
+            padding: 17px;
+        }
+
+        .card-content h3 {
+            font-size: 17px;
+            line-height: 1.5;
+            margin: 8px 0;
+        }
+
+        .card-content p {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .about {
+            background: #172b42;
+            color: #fff;
+            padding: 30px;
+            margin-top: 40px;
+        }
+
+        .about h2 {
+            font-family: Georgia, serif;
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .about p {
+            color: #d5dce3;
+            font-size: 14px;
+            max-width: 800px;
+        }
+
+        footer {
+            background: #101d2b;
+            color: #aaa;
+            text-align: center;
+            padding: 25px 15px;
+            font-size: 12px;
+            margin-top: 35px;
+        }
+
+        footer .footer-brand {
+            color: #fff;
+            font-family: Georgia, serif;
+            font-size: 20px;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 760px) {
+            .brand {
+                font-size: 32px;
+            }
+
+            .nav-inner {
+                justify-content: flex-start;
+            }
+
+            .navbar a {
+                padding: 12px 15px;
+            }
+
+            .lead-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .lead-main img {
+                height: 230px;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .lead-content h1 {
+                font-size: 23px;
+            }
+        }
+
+        @media (max-width: 390px) {
+            .brand {
+                font-size: 27px;
+                letter-spacing: 3px;
+            }
+
+            .container {
+                padding: 0 12px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<!-- 顶部 -->
-<div class="topbar">
-  <div class="container topbar-inner">
-    <span>创刊于 2024 年</span>
-    <div class="topbar-right">
-      <span>522daily.lol</span>
-      <span class="alpha">ALPHA VERSION</span>
-    </div>
-  </div>
-</div>
-
-<!-- 报头 -->
-<header class="masthead">
-  <div class="container masthead-inner">
-    <div class="brand-en">522 DAILY</div>
-    <h1>五二二日报</h1>
-    <p class="brand-sub">522 DAILY · 中国独立自由媒体</p>
-  </div>
-  <div class="container masthead-line"></div>
-</header>
-
-<!-- 导航 -->
-<nav class="navbar">
-  <div class="container nav-inner">
-    <a href="#home" class="active">首页</a>
-    <a href="#news">新闻</a>
-    <a href="#china">中国</a>
-    <a href="#world">国际</a>
-    <a href="#business">财经</a>
-    <a href="#technology">科技</a>
-    <a href="#opinion">观点</a>
-    <a href="#about">关于我们</a>
-  </div>
-</nav>
-
-<main class="container" id="home">
-
-  <!-- 网站公告 -->
-  <div class="notice">
-    <span class="notice-label">网站公告</span>
-    <span>五二二日报目前处于 Alpha 测试阶段，网站内容与功能正在持续完善。</span>
-  </div>
-
-  <!-- 头条 -->
-  <section class="lead-grid">
-
-    <article class="lead-main">
-      <div class="lead-image">
-        <span class="image-caption">视觉示意图片</span>
-      </div>
-
-      <div class="lead-content">
-        <div class="category">522 DAILY · 五二二日报</div>
-        <h2>记录事实，关注现实。</h2>
-        <p>
-          欢迎来到五二二日报官方网站。
-          这里是五二二日报的全新起点。
-          网站目前处于 Alpha 测试阶段，
-          更多新闻内容与专题栏目正在筹备中。
-        </p>
-        <a href="#about" class="read-more">了解五二二日报 →</a>
-      </div>
-    </article>
-
-    <!-- 右侧 -->
-    <aside class="side-news">
-
-      <h2>编辑推荐</h2>
-
-      <article class="side-item">
-        <div class="category">LATEST NEWS</div>
-        <h3>最新报道</h3>
-        <p>新闻栏目正在建设中，敬请期待。</p>
-      </article>
-
-      <article class="side-item">
-        <div class="category">WORLD</div>
-        <h3>国际新闻</h3>
-        <p>关注世界动态，了解国际局势。</p>
-      </article>
-
-      <article class="side-item">
-        <div class="category">OPINION</div>
-        <h3>观点与评论</h3>
-        <p>独立思考，多元观察。</p>
-      </article>
-
-      <article class="side-item">
-        <div class="category">522 DAILY</div>
-        <h3>一个新的开始。</h3>
-        <p>五二二日报官方网站正在建设中。</p>
-      </article>
-
-    </aside>
-
-  </section>
-
-  <!-- 最新新闻 -->
-  <section class="news-section" id="news">
-
-    <div class="section-heading">
-      <h2>最新报道</h2>
-      <span>LATEST NEWS</span>
+    <!-- 顶部信息栏 -->
+    <div class="topbar">
+        <span>创刊于 2024 年　|　522daily.lol</span>
+        <span class="alpha">ALPHA VERSION</span>
     </div>
 
-    <div class="card-grid">
+    <!-- 网站品牌 -->
+    <header class="masthead" id="home">
+        <div class="brand">五二二日报</div>
+        <div class="brand-en">522 DAILY</div>
+        <div class="slogan">中国独立自由媒体</div>
+    </header>
 
-      <article class="news-card">
-        <div class="card-image"
-          style="background-image:url('https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=700&q=80')">
+    <!-- 主导航 -->
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="#home">首页</a>
+            <a href="#campus">校园</a>
+            <a href="#china">中国</a>
+            <a href="#world">国际</a>
+            <a href="#opinion">观点</a>
+            <a href="#about">关于我们</a>
         </div>
-        <div class="card-content">
-          <div class="category">新闻 NEWS</div>
-          <h3>新闻栏目建设中</h3>
-          <p>更多报道，敬请期待。</p>
+    </nav>
+
+    <main class="container">
+
+        <!-- 网站公告 -->
+        <div class="notice">
+            <strong>网站公告：</strong>
+            欢迎来到五二二日报。本站目前处于 Alpha 测试阶段。
         </div>
-      </article>
 
-      <article class="news-card">
-        <div class="card-image"
-          style="background-image:url('https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=700&q=80')">
-        </div>
-        <div class="card-content">
-          <div class="category">国际 WORLD</div>
-          <h3>国际栏目建设中</h3>
-          <p>关注世界，观察国际。</p>
-        </div>
-      </article>
+        <!-- 首页头条 -->
+        <section class="lead-grid">
 
-      <article class="news-card">
-        <div class="card-image"
-          style="background-image:url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700&q=80')">
-        </div>
-        <div class="card-content">
-          <div class="category">科技 TECHNOLOGY</div>
-          <h3>科技栏目建设中</h3>
-          <p>探索科技发展与社会变化。</p>
-        </div>
-      </article>
+            <div class="lead-main">
+                <img
+                    src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200"
+                    alt="新闻图片"
+                >
 
-    </div>
+                <div class="lead-content">
+                    <span class="category">522 DAILY · 首页头条</span>
+                    <h1>记录事实，关注现实。</h1>
+                    <p>
+                        五二二日报致力于关注公共事务、社会动态与国际局势，
+                        以独立的视角记录值得关注的信息。
+                    </p>
+                </div>
+            </div>
 
-  </section>
+            <!-- 右侧编辑推荐 -->
+            <aside class="side-news">
+                <h2 class="side-title">编辑推荐</h2>
 
-  <!-- 中国 -->
-  <section class="news-section" id="china">
-    <div class="section-heading">
-      <h2>中国</h2>
-      <span>CHINA</span>
-    </div>
-    <div class="feature">
-      <div class="category">CHINA NEWS</div>
-      <h3>中国新闻栏目</h3>
-      <p>栏目建设中，敬请期待。</p>
-    </div>
-  </section>
+                <article class="side-item">
+                    <span class="category">CAMPUS</span>
+                    <h3>校园栏目：关注校园生活与教育话题</h3>
+                    <p>522 DAILY · 校园</p>
+                </article>
 
-  <!-- 国际 -->
-  <section class="news-section" id="world">
-    <div class="section-heading">
-      <h2>国际</h2>
-      <span>WORLD NEWS</span>
-    </div>
-    <div class="feature">
-      <div class="category">INTERNATIONAL</div>
-      <h3>国际新闻栏目</h3>
-      <p>栏目建设中，敬请期待。</p>
-    </div>
-  </section>
+                <article class="side-item">
+                    <span class="category">WORLD</span>
+                    <h3>国际视野：关注世界正在发生的变化</h3>
+                    <p>522 DAILY · 国际</p>
+                </article>
 
-  <!-- 财经 -->
-  <section class="news-section" id="business">
-    <div class="section-heading">
-      <h2>财经</h2>
-      <span>BUSINESS</span>
-    </div>
-    <div class="feature">
-      <div class="category">BUSINESS & ECONOMY</div>
-      <h3>财经新闻栏目</h3>
-      <p>栏目建设中，敬请期待。</p>
-    </div>
-  </section>
+                <article class="side-item">
+                    <span class="category">OPINION</span>
+                    <h3>观点与评论：记录不同声音</h3>
+                    <p>522 DAILY · 观点</p>
+                </article>
+            </aside>
 
-  <!-- 科技 -->
-  <section class="news-section" id="technology">
-    <div class="section-heading">
-      <h2>科技</h2>
-      <span>TECHNOLOGY</span>
-    </div>
-    <div class="feature">
-      <div class="category">TECHNOLOGY</div>
-      <h3>科技新闻栏目</h3>
-      <p>栏目建设中，敬请期待。</p>
-    </div>
-  </section>
+        </section>
 
-  <!-- 观点 -->
-  <section class="news-section" id="opinion">
-    <div class="section-heading">
-      <h2>观点与评论</h2>
-      <span>OPINION</span>
-    </div>
-    <div class="feature-grid">
-      <div class="feature">
-        <div class="category">COMMENTARY</div>
-        <h3>评论</h3>
-        <p>栏目建设中，敬请期待。</p>
-      </div>
-      <div class="feature">
-        <div class="category">ANALYSIS</div>
-        <h3>深度分析</h3>
-        <p>栏目建设中，敬请期待。</p>
-      </div>
-    </div>
-  </section>
+        <!-- 校园栏目：位于所有内容栏目之前 -->
+        <section class="news-section" id="campus">
+            <div class="section-heading">
+                <h2>校园</h2>
+                <span>CAMPUS</span>
+            </div>
 
-  <!-- 关于 -->
-  <section class="about" id="about">
-    <h2>关于五二二日报</h2>
-    <p>//TestText//</p>
-  </section>
+            <div class="card-grid">
 
-</main>
+                <article class="news-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800"
+                        alt="校园建筑"
+                    >
+                    <div class="card-content">
+                        <span class="category">校园</span>
+                        <h3>校园新闻标题将在这里展示</h3>
+                        <p>这里是校园新闻的摘要与简介，后续可以替换为实际报道。</p>
+                    </div>
+                </article>
 
-<!-- 页脚 -->
-<footer>
-  <div class="container footer-inner">
-    <div>
-      <div class="footer-brand">五二二日报</div>
-      <div>522 Daily·中国独立自由媒体</div>
-    </div>
+                <article class="news-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?w=800"
+                        alt="学生学习"
+                    >
+                    <div class="card-content">
+                        <span class="category">教育</span>
+                        <h3>教育与校园生活相关报道</h3>
+                        <p>这里可以放置教育政策、校园生活及学生群体相关内容。</p>
+                    </div>
+                </article>
 
-    <p class="footer-copy">
-      Copyright ©2026 五二二日报.保留所有权利。
-    </p>
+                <article class="news-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800"
+                        alt="课堂"
+                    >
+                    <div class="card-content">
+                        <span class="category">学生观察</span>
+                        <h3>来自校园的观察与记录</h3>
+                        <p>这里可以展示校园观察、学生观点与相关专题。</p>
+                    </div>
+                </article>
 
-    <span>522daily.lol</span>
-  </div>
-</footer>
+            </div>
+        </section>
+
+        <!-- 中国栏目 -->
+        <section class="news-section" id="china">
+            <div class="section-heading">
+                <h2>中国</h2>
+                <span>CHINA</span>
+            </div>
+
+            <div class="card-grid">
+
+                <article class="news-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=800"
+                        alt="城市景观"
+                    >
+                    <div class="card-content">
+                        <span class="category">中国</span>
+                        <h3>中国新闻标题将在这里展示</h3>
+                        <p>这里是中国栏目新闻摘要，后续替换为实际报道。</p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 国际栏目 -->
+        <section class="news-section" id="world">
+            <div class="section-heading">
+                <h2>国际</h2>
+                <span>WORLD</span>
+            </div>
+
+            <div class="card-grid">
+
+                <article class="news-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=800"
+                        alt="国际会议"
+                    >
+                    <div class="card-content">
+                        <span class="category">国际</span>
+                        <h3>国际新闻标题将在这里展示</h3>
+                        <p>这里是国际新闻摘要，后续替换为实际报道。</p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 观点栏目 -->
+        <section class="news-section" id="opinion">
+            <div class="section-heading">
+                <h2>观点</h2>
+                <span>OPINION</span>
+            </div>
+
+            <div class="card-grid">
+
+                <article class="news-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800"
+                        alt="写作与评论"
+                    >
+                    <div class="card-content">
+                        <span class="category">观点与评论</span>
+                        <h3>观点文章标题将在这里展示</h3>
+                        <p>这里可以展示评论、社论、专栏及读者观点。</p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 关于我们 -->
+        <section class="about" id="about">
+            <h2>关于五二二日报</h2>
+            <p>
+                五二二日报（522 Daily）是一个独立的新闻与信息平台。
+                我们关注中国、国际、校园及公共事务，
+                希望以开放的视角记录事实、关注现实。
+            </p>
+        </section>
+
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-brand">五二二日报 · 522 DAILY</div>
+        <p>中国独立自由媒体</p>
+        <p>创刊于 2024 年　|　522daily.lol</p>
+        <p>Copyright ©2026 五二二日报.保留所有权利。</p>
+        <p>ALPHA VERSION</p>
+    </footer>
 
 </body>
 </html>
